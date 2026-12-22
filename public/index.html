@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>사기 전에 AI 추천 신뢰도 체크기 · GenRank.com 데이터</title>
+  <meta name="description" content="AI 6개 모델이 같은 브랜드를 꼽는지, 순위가 안정적인지, 어떤 출처를 보고 추천하는지 — GenRank.com API v2 한국어 데이터로 확인하는 사기 전 신뢰도 성적표.">
+  <meta name="theme-color" content="#1746d1">
+  <meta property="og:title" content="사기 전에 AI 추천 신뢰도 체크기">
+  <meta property="og:description" content="AI 6개 모델의 합의도·순위 안정성·출처 건강도·공식 사이트 신뢰를 한 장의 성적표로. 데이터 출처 GenRank.com">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-top">
+      <a class="brand" href="#/" aria-label="홈으로">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 2.8v5.4c0 4.3-2.9 8.1-7 9.8-4.1-1.7-7-5.5-7-9.8V5.8L12 3z"/>
+            <path d="M8.6 12.2l2.3 2.3 4.5-4.7"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-small">사기 전에</span>
+          <strong>AI 추천 신뢰도 체크기</strong>
+        </span>
+      </a>
+      <div class="edition-chip" id="editionChip" aria-live="polite">데이터 불러오는 중…</div>
+    </div>
+    <div class="wrap search-row">
+      <div class="search-box" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+        <input id="globalSearch" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+               placeholder="브랜드·카테고리 검색 (예: 스타벅스, 치과, 배달)" aria-label="브랜드 또는 카테고리 검색"
+               aria-controls="searchResults" aria-expanded="false">
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+      <div id="searchResults" class="search-results" role="listbox" aria-label="검색 결과" hidden></div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="loading-state" id="loadingState">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>GenRank.com 데이터 스냅샷을 불러오고 있어요…</p>
+    </div>
+  </main>
+
+  <div id="modalRoot"></div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-credit">
+        <strong>데이터 출처</strong> ·
+        <a href="https://www.genrank.com" target="_blank" rel="noopener noreferrer">GenRank.com</a>
+        <span id="footerMeta"></span>
+      </div>
+      <p class="footer-note" id="footerNote"></p>
+      <p class="footer-note">브랜드의 가격·혜택·계약 조건은 달라질 수 있으니, 구매·가입 전에 공식 채널에서 꼭 다시 확인하세요.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <div class="wrap noscript-note">이 앱을 사용하려면 JavaScript가 필요합니다.</div>
+  </noscript>
+  <script src="./app.js" defer></script>
+</body>
+</html>

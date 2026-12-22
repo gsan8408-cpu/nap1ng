@@ -1,0 +1,24 @@
+# ---- secrets ----
+.env
+.env.*
+*.key
+*.pem
+
+# ---- GenRank API raw cache (fetch_data.py 가 쓰는 로컬 캐시) ----
+.cache/
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- editors / OS ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---- misc ----
+node_modules/
+*.log
